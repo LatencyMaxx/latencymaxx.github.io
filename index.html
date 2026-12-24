@@ -36,6 +36,15 @@ header{padding:24px 0;border-bottom:1px solid var(--border);display:flex;justify
 .pcard ul{list-style:none;margin:18px 0 26px}.pcard li{margin-bottom:8px;color:#d1d5db;font-size:.92rem}
 .faq{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:20px;margin-bottom:14px}.faq h4{margin-bottom:6px}.faq p{color:var(--muted);font-size:.92rem}
 footer{text-align:center;padding:36px 20px;border-top:1px solid var(--border);color:var(--muted);font-size:.85rem}
+.showcase{max-width:960px;margin:10px auto 20px;position:relative;border-radius:14px;overflow:hidden;border:2px solid var(--cyan);box-shadow:0 0 35px rgba(0,215,255,.18);background:var(--card)}
+.slides{display:flex;transition:transform .45s ease-in-out}
+.slides img{width:100%;flex-shrink:0;display:block;aspect-ratio:16/9;object-fit:cover}
+.cbtn{position:absolute;top:50%;transform:translateY(-50%);background:rgba(15,17,21,.8);color:var(--cyan);border:1px solid var(--cyan);width:40px;height:40px;border-radius:50%;font-size:1.2rem;font-weight:900;cursor:pointer;z-index:2;transition:.2s}
+.cbtn:hover{background:var(--cyan);color:#000}
+.cprev{left:14px}.cnext{right:14px}
+.cdots{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);display:flex;gap:8px;z-index:2}
+.cdot{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.3);border:none;cursor:pointer;padding:0}
+.cdot.active{background:var(--cyan);box-shadow:0 0 8px var(--cyan)}
 </style></head><body><div class="container">
 <header><div class="logo"><svg width="30" height="30" viewBox="0 0 32 32" style="filter:drop-shadow(0 0 8px rgba(0,215,255,0.5));flex-shrink:0"><circle cx="16" cy="16" r="14" fill="#14161B" stroke="#00D7FF" stroke-width="2.4"/><path d="M18 6L10 17h6l-2 9 8-11h-6l2-9z" fill="#00D7FF"/></svg> LATENCY<span>MAXX</span></div><div class="badge">v3.2 LIVE &bull; ANTI-CHEAT SAFE</div></header>
 <div class="hero">
@@ -43,6 +52,19 @@ footer{text-align:center;padding:36px 20px;border-top:1px solid var(--border);co
 <p>Hardware-aware latency optimization for Intel Hybrid P-Cores, AMD Ryzen 3D V-Cache, and Android. 100% safe for Vanguard, EA Javelin, BattlEye &amp; Easy Anti-Cheat.</p>
 <div class="cta"><a href="https://latencymaxx.gumroad.com/" class="btn btn-p" target="_blank">Get LatencyMaxx Now</a><a href="#features" class="btn btn-s">Explore Features</a></div>
 <div class="trust"><div>&#10003; Vanguard &amp; EA Javelin Safe</div><div>&#10003; AMD X3D V-Cache Protected</div><div>&#10003; Process Lasso Coexistence</div><div>&#10003; 1-Click Full Registry Restore</div></div>
+</div>
+<div class="showcase" id="guiShowcase">
+  <button class="cbtn cprev" onclick="moveSlide(-1)" aria-label="Previous">&#10094;</button>
+  <button class="cbtn cnext" onclick="moveSlide(1)" aria-label="Next">&#10095;</button>
+  <div class="slides" id="guiSlides">
+    <img src="/Gumroad_Cover_1.png" alt="LatencyMaxx v3.2 Live GUI Preview 1">
+    <img src="/Gumroad_Cover_2.png" alt="LatencyMaxx v3.2 Live GUI Preview 2">
+    <img src="/Gumroad_Cover_3.png" alt="LatencyMaxx v3.2 Live GUI Preview 3">
+    <img src="/Gumroad_Cover_4.png" alt="LatencyMaxx v3.2 Live GUI Preview 4">
+    <img src="/Gumroad_Cover_5.png" alt="LatencyMaxx v3.2 Live GUI Preview 5">
+    <img src="/Gumroad_Cover_6.png" alt="LatencyMaxx v3.2 Live GUI Preview 6">
+  </div>
+  <div class="cdots" id="guiDots"></div>
 </div>
 <div id="features" class="sec"><h2 class="stitle">Engineered for Competitive Hardware</h2><p class="ssub">No blind registry hacks. LatencyMaxx adapts to your exact CPU, GPU, and active utilities.</p>
 <div class="grid">
@@ -64,7 +86,18 @@ footer{text-align:center;padding:36px 20px;border-top:1px solid var(--border);co
 <div class="faq"><h4>Is LatencyMaxx safe for Vanguard, EA Javelin, BattlEye, and EAC?</h4><p>Yes. LatencyMaxx preserves VBS, HVCI, TPM 2.0, and Secure Boot so kernel anti-cheats run with zero issues.</p></div>
 <div class="faq"><h4>Will this revert to my existing custom settings or stock Windows?</h4><p>LatencyMaxx exports your exact pre-optimization registry hives and power plan GUID before applying changes, so clicking UNDO / RESTORE ALL puts your PC right back to its prior state.</p></div>
 <div class="faq"><h4>Is it a subscription?</h4><p>No. Both Standard and Pro are one-time purchases with lifetime activation and automatic in-app update notifications whenever new versions release.</p></div>
-</div><footer>&copy; 2026 LatencyMaxx. All rights reserved. Not affiliated with Bungie, Microsoft, Riot Games, Electronic Arts, or Valve.</footer></div></body></html>
+</div><footer>&copy; 2026 LatencyMaxx. All rights reserved. Not affiliated with Bungie, Microsoft, Riot Games, Electronic Arts, or Valve.</footer></div><script>
+let cur=0,total=6,slides=document.getElementById('guiSlides'),dotsWrap=document.getElementById('guiDots');
+for(let i=0;i<total;i++){let d=document.createElement('button');d.className='cdot'+(i===0?' active':'');d.onclick=()=>goSlide(i);dotsWrap.appendChild(d);}
+function goSlide(n){cur=(n+total)%total;slides.style.transform='translateX(-'+(cur*100)+'%)';[...dotsWrap.children].forEach((b,i)=>b.classList.toggle('active',i===cur));}
+function moveSlide(d){goSlide(cur+d);}
+let timer=setInterval(()=>moveSlide(1),4000);
+let box=document.getElementById('guiShowcase');
+box.onmouseenter=()=>clearInterval(timer);
+box.onmouseleave=()=>timer=setInterval(()=>moveSlide(1),4000);
+</script>
+</body></html>
+
 
 
 
