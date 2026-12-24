@@ -91,12 +91,13 @@ let cur=0,total=6,slides=document.getElementById('guiSlides'),dotsWrap=document.
 for(let i=0;i<total;i++){let d=document.createElement('button');d.className='cdot'+(i===0?' active':'');d.onclick=()=>goSlide(i);dotsWrap.appendChild(d);}
 function goSlide(n){cur=(n+total)%total;slides.style.transform='translateX(-'+(cur*100)+'%)';[...dotsWrap.children].forEach((b,i)=>b.classList.toggle('active',i===cur));}
 function moveSlide(d){goSlide(cur+d);}
-let timer=setInterval(()=>moveSlide(1),4000);
+let timer=setInterval(()=>moveSlide(1),6000);
 let box=document.getElementById('guiShowcase');
 box.onmouseenter=()=>clearInterval(timer);
-box.onmouseleave=()=>timer=setInterval(()=>moveSlide(1),4000);
+box.onmouseleave=()=>timer=setInterval(()=>moveSlide(1),6000);
 </script>
 </body></html>
+
 
 
 
