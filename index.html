@@ -58,7 +58,7 @@ footer{text-align:center;padding:36px 20px;border-top:1px solid var(--border);co
   <button class="cbtn cprev" onclick="moveSlide(-1)" aria-label="Previous">&#10094;</button>
   <button class="cbtn cnext" onclick="moveSlide(1)" aria-label="Next">&#10095;</button>
   <div class="slides" id="guiSlides">
-        <video src="/demo_loop.mp4" autoplay loop muted playsinline></video>
+        <video src="/demo_loop.mp4" autoplay loop muted playsinline style="width:100%;height:auto;max-height:540px;object-fit:contain;background:#0b0d11;"></video>
 <img src="/Gumroad_Cover_3.png" alt="LatencyMaxx v3.2 Live GUI Preview 1">
     <img src="/Gumroad_Cover_4.png" alt="LatencyMaxx v3.2 Live GUI Preview 2">
     <img src="/Gumroad_Cover_5.png" alt="LatencyMaxx v3.2 Live GUI Preview 3">
@@ -144,6 +144,7 @@ box.onmouseenter=()=>clearInterval(timer);
 box.onmouseleave=()=>timer=// manual slide only=>moveSlide(1),6000);
 </script>
 </body></html>
+
 
 
 
