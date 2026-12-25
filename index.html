@@ -134,16 +134,13 @@ footer{text-align:center;padding:36px 20px;border-top:1px solid var(--border);co
 <div class="faq"><h4>Will this revert to my existing custom settings or stock Windows?</h4><p>LatencyMaxx exports your exact pre-optimization registry hives and power plan GUID before applying changes, so clicking UNDO / RESTORE ALL puts your PC right back to its prior state.</p></div>
 <div class="faq"><h4>Is it a subscription?</h4><p>No. Both Standard and Pro are one-time purchases with lifetime activation and automatic in-app update notifications whenever new versions release.</p></div>
 </div><footer>&copy; 2026 LatencyMaxx. All rights reserved. Not affiliated with Bungie, Microsoft, Riot Games, Electronic Arts, or Valve.</footer></div><script>
-let cur=0,total=6,slides=document.getElementById('guiSlides'),dotsWrap=document.getElementById('guiDots');
+let cur=0,total=7,slides=document.getElementById('guiSlides'),dotsWrap=document.getElementById('guiDots');
 for(let i=0;i<total;i++){let d=document.createElement('button');d.className='cdot'+(i===0?' active':'');d.onclick=()=>goSlide(i);dotsWrap.appendChild(d);}
 function goSlide(n){cur=(n+total)%total;slides.style.transform='translateX(-'+(cur*100)+'%)';[...dotsWrap.children].forEach((b,i)=>b.classList.toggle('active',i===cur));}
 function moveSlide(d){goSlide(cur+d);}
-let timer=// manual slide only=>moveSlide(1),6000);
-let box=document.getElementById('guiShowcase');
-box.onmouseenter=()=>clearInterval(timer);
-box.onmouseleave=()=>timer=// manual slide only=>moveSlide(1),6000);
 </script>
 </body></html>
+
 
 
 
