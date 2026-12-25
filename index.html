@@ -73,22 +73,26 @@ footer{text-align:center;padding:36px 20px;border-top:1px solid var(--border);co
 <div class="card"><h3>Process Lasso Coexistence</h3><p>Detects if Process Lasso is running and defers CPU priority rules to its live Governor while applying driver-level PCIe MSI Mode, MMCSS, and NIC tweaks.</p></div>
 <div class="card"><h3>Multi-Game Profile Stacking</h3><p>Stack optimizations across your entire rotation without overwriting prior games. Includes 14 dynamic per-game GUI themes and single-click System Tray restore.</p></div>
 <div class="card"><h3>100% Kernel Anti-Cheat Safe</h3><p>Preserves VBS, HVCI, TPM 2.0, and Secure Boot. Battle-tested across Riot Vanguard, EA Javelin, BattlEye, Easy Anti-Cheat, and RICOCHET.</p></div>
-<div class="sec" id="telemetry">
-  <h2 class="stitle">CapFrameX Hardware Telemetry</h2>
-  <p class="ssub" style="text-align:center;color:#9ca3af;max-width:720px;margin:0 auto 32px;">
+</div>
+<div class="card"><h3>Automatic Snapshot &amp; Undo</h3><p>Creates a Windows System Restore point and backs up your baseline registry hives before changing a single setting. Revert anytime with one click.</p></div>
+</div></div>
+<!-- Start Telemetry -->
+<div class="sec" id="telemetry" style="max-width:1120px;margin:70px auto;padding:0 20px;">
+  <h2 class="stitle" style="text-align:center;">CapFrameX Hardware Telemetry</h2>
+  <p style="text-align:center;color:#9ca3af;max-width:720px;margin:0 auto 36px;line-height:1.6;">
     Captured live with <strong style="color:#fff;">LatencyMaxx v3.2</strong> active on <strong style="color:#00d7ff;">AMD Ryzen 7 9800X3D + Radeon RX 9070 XT</strong> — preserving Windows Balanced CPPC core parking while locking in flat frame pacing.
   </p>
 
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px;max-width:1100px;margin:0 auto;">
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(440px,1fr));gap:28px;">
     <div style="background:#0f1115;border:1px solid rgba(0,215,255,0.25);border-radius:14px;overflow:hidden;">
-      <div style="padding:16px 20px;border-bottom:1px solid rgba(255,255,255,0.08);display:flex;justify-content:space-between;align-items:center;">
+      <div style="padding:16px 20px;border-bottom:1px solid rgba(255,255,255,0.08);display:flex;justify-content:space-between;align-items:center;gap:12px;">
         <div>
           <div style="font-weight:700;color:#fff;font-size:1.05rem;">Counter-Strike 2 (DX11 Profile)</div>
           <div style="font-size:0.8rem;color:#9ca3af;">Smart HAGS Off • PCIe MSI Mode • NIC Tuning</div>
         </div>
-        <span style="background:rgba(0,215,255,0.12);color:#00d7ff;border:1px solid rgba(0,215,255,0.3);padding:4px 10px;border-radius:999px;font-size:0.75rem;font-weight:700;">5ms PC Latency</span>
+        <span style="background:rgba(0,215,255,0.12);color:#00d7ff;border:1px solid rgba(0,215,255,0.3);padding:4px 12px;border-radius:999px;font-size:0.75rem;font-weight:700;white-space:nowrap;">5ms PC Latency</span>
       </div>
-      <img src="bench_cs2.png" alt="Counter-Strike 2 CapFrameX Telemetry" style="width:100%;display:block;" />
+      <img src="bench_cs2.png" alt="Counter-Strike 2 CapFrameX Telemetry" style="width:100%;height:auto;display:block;" />
       <div style="display:grid;grid-template-columns:repeat(4,1fr);text-align:center;padding:14px 8px;background:#0b0d11;border-top:1px solid rgba(255,255,255,0.08);">
         <div><div style="font-size:0.7rem;color:#6b7280;">AVG FPS</div><div style="font-weight:700;color:#fff;">390.2</div></div>
         <div><div style="font-size:0.7rem;color:#6b7280;">1% LOW</div><div style="font-weight:700;color:#00d7ff;">233.2</div></div>
@@ -98,14 +102,14 @@ footer{text-align:center;padding:36px 20px;border-top:1px solid var(--border);co
     </div>
 
     <div style="background:#0f1115;border:1px solid rgba(0,215,255,0.25);border-radius:14px;overflow:hidden;">
-      <div style="padding:16px 20px;border-bottom:1px solid rgba(255,255,255,0.08);display:flex;justify-content:space-between;align-items:center;">
+      <div style="padding:16px 20px;border-bottom:1px solid rgba(255,255,255,0.08);display:flex;justify-content:space-between;align-items:center;gap:12px;">
         <div>
           <div style="font-weight:700;color:#fff;font-size:1.05rem;">Destiny 2 (DX11 BattlEye-Safe)</div>
           <div style="font-size:0.8rem;color:#9ca3af;">20s Capture • 4% GPU-Busy Deviation</div>
         </div>
-        <span style="background:rgba(52,211,153,0.12);color:#34d399;border:1px solid rgba(52,211,153,0.3);padding:4px 10px;border-radius:999px;font-size:0.75rem;font-weight:700;">100% Smooth</span>
+        <span style="background:rgba(52,211,153,0.12);color:#34d399;border:1px solid rgba(52,211,153,0.3);padding:4px 12px;border-radius:999px;font-size:0.75rem;font-weight:700;white-space:nowrap;">100% Smooth</span>
       </div>
-      <img src="bench_d2.png" alt="Destiny 2 CapFrameX Telemetry" style="width:100%;display:block;" />
+      <img src="bench_d2.png" alt="Destiny 2 CapFrameX Telemetry" style="width:100%;height:auto;display:block;" />
       <div style="display:grid;grid-template-columns:repeat(4,1fr);text-align:center;padding:14px 8px;background:#0b0d11;border-top:1px solid rgba(255,255,255,0.08);">
         <div><div style="font-size:0.7rem;color:#6b7280;">AVG FPS</div><div style="font-weight:700;color:#fff;">263.7</div></div>
         <div><div style="font-size:0.7rem;color:#6b7280;">1% LOW</div><div style="font-weight:700;color:#00d7ff;">174.8</div></div>
@@ -115,8 +119,8 @@ footer{text-align:center;padding:36px 20px;border-top:1px solid var(--border);co
     </div>
   </div>
 </div>
-<div class="card"><h3>Automatic Snapshot &amp; Undo</h3><p>Creates a Windows System Restore point and backs up your baseline registry hives before changing a single setting. Revert anytime with one click.</p></div>
-</div></div>
+<!-- End Telemetry -->
+
 <
 d
 i
@@ -175,6 +179,7 @@ box.onmouseenter=()=>clearInterval(timer);
 box.onmouseleave=()=>timer=setInterval(()=>moveSlide(1),6000);
 </script>
 </body></html>
+
 
 
 
