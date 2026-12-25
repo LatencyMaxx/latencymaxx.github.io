@@ -51,7 +51,33 @@ footer{text-align:center;padding:36px 20px;border-top:1px solid var(--border);co
 <h1>Zero-Conflict Input Lag &amp;<br><span>Frame-Pacing Engine</span></h1>
 <p>Hardware-aware latency optimization for Intel & AMD Desktops, Gaming Laptops, and Android. 100% safe for Vanguard, EA Javelin, BattlEye &amp; Easy Anti-Cheat.</p>
 <div class="cta"><a href="https://latencymaxx.gumroad.com/" class="btn btn-p" target="_blank">Get LatencyMaxx Now</a><a href="#features" class="btn btn-s">Explore Features</a></div>
-<div class="trust"><div>&#10003; Vanguard &amp; EA Javelin Safe</div><div>&#10003; AMD X3D V-Cache Protected</div><div>&#10003; Process Lasso Coexistence</div><div>&#10003; 1-Click Full Registry Restore</div></div>
+<div class="trust"><div>&#10003; Vanguard &amp; EA Javelin Safe</div><div>&#10003; AMD X3D V-Cache Protected</div><div>&#10003; Process Lasso Coexistence</div><div>&#10003; 1-Click Full Registry Restore</div>
+<!-- Hero Media Carousel -->
+<div style="position:relative;max-width:860px;margin:36px auto 0;border-radius:16px;overflow:hidden;border:1px solid rgba(0,215,255,0.3);box-shadow:0 0 40px rgba(0,215,255,0.12);background:#0f1115;">
+  <button onclick="moveHeroSlide(-1)" aria-label="Previous" style="position:absolute;left:12px;top:50%;transform:translateY(-50%);z-index:10;background:rgba(11,13,17,0.8);color:#00d7ff;border:1px solid rgba(0,215,255,0.4);width:38px;height:38px;border-radius:999px;font-size:1.1rem;cursor:pointer;">&#10094;</button>
+  <button onclick="moveHeroSlide(1)" aria-label="Next" style="position:absolute;right:12px;top:50%;transform:translateY(-50%);z-index:10;background:rgba(11,13,17,0.8);color:#00d7ff;border:1px solid rgba(0,215,255,0.4);width:38px;height:38px;border-radius:999px;font-size:1.1rem;cursor:pointer;">&#10095;</button>
+
+  <video class="hero-slide" src="demo_loop.mp4" autoplay loop muted playsinline style="width:100%;height:auto;display:block;"></video>
+  <img class="hero-slide" src="Gumroad_Cover_3.png" alt="LatencyMaxx v3.2 Live GUI Preview 1" style="width:100%;height:auto;display:none;" />
+  <img class="hero-slide" src="Gumroad_Cover_4.png" alt="LatencyMaxx v3.2 Live GUI Preview 2" style="width:100%;height:auto;display:none;" />
+  <img class="hero-slide" src="Gumroad_Cover_5.png" alt="LatencyMaxx v3.2 Live GUI Preview 3" style="width:100%;height:auto;display:none;" />
+  <img class="hero-slide" src="Gumroad_Cover_6.png" alt="LatencyMaxx v3.2 Live GUI Preview 4" style="width:100%;height:auto;display:none;" />
+  <img class="hero-slide" src="Gumroad_Cover_1.png" alt="LatencyMaxx v3.2 Live GUI Preview 5" style="width:100%;height:auto;display:none;" />
+  <img class="hero-slide" src="Gumroad_Cover_2.png" alt="LatencyMaxx v3.2 Live GUI Preview 6" style="width:100%;height:auto;display:none;" />
+</div>
+<script>
+  let heroSlideIdx = 0;
+  function moveHeroSlide(dir) {
+    const slides = document.querySelectorAll('.hero-slide');
+    if (!slides.length) return;
+    slides[heroSlideIdx].style.display = 'none';
+    heroSlideIdx = (heroSlideIdx + dir + slides.length) % slides.length;
+    slides[heroSlideIdx].style.display = 'block';
+    if (slides[heroSlideIdx].tagName === 'VIDEO') { slides[heroSlideIdx].play(); }
+  }
+</script>
+<!-- End Hero Media Carousel -->
+</div>
 </div>
 <div class="showcase" id="guiShowcase">
   <button class="cbtn cprev" onclick="moveSlide(-1)" aria-label="Previous">&#10094;</button>
@@ -142,6 +168,8 @@ box.onmouseenter=()=>clearInterval(timer);
 box.onmouseleave=()=>timer=setInterval(()=>moveSlide(1),6000);
 </script>
 </body></html>
+
+
 
 
 
