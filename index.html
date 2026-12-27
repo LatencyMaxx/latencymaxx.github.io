@@ -133,13 +133,27 @@ footer{text-align:center;padding:36px 20px;border-top:1px solid var(--border);co
 <div class="faq"><h4>Is LatencyMaxx safe for Vanguard, EA Javelin, BattlEye, and EAC?</h4><p>Yes. LatencyMaxx preserves VBS, HVCI, TPM 2.0, and Secure Boot so kernel anti-cheats run with zero issues.</p></div>
 <div class="faq"><h4>Will this revert to my existing custom settings or stock Windows?</h4><p>LatencyMaxx exports your exact pre-optimization registry hives and power plan GUID before applying changes, so clicking UNDO / RESTORE ALL puts your PC right back to its prior state.</p></div>
 <div class="faq"><h4>Is it a subscription?</h4><p>No. Both Standard and Pro are one-time purchases with lifetime activation and automatic in-app update notifications whenever new versions release.</p></div>
-</div><footer>&copy; 2026 LatencyMaxx. All rights reserved. Not affiliated with Bungie, Microsoft, Riot Games, Electronic Arts, or Valve.</footer></div><script>
+</div><footer>
+  <div style="display:flex;justify-content:center;gap:16px;margin-bottom:18px;flex-wrap:wrap;">
+    <a href="https://youtube.com" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;background:#0f1115;border:1px solid rgba(0,215,255,0.35);color:#fff;text-decoration:none;font-size:0.85rem;font-weight:600;">
+      <span>▶</span> YouTube
+    </a>
+    <a href="https://tiktok.com" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;background:#0f1115;border:1px solid rgba(0,215,255,0.35);color:#fff;text-decoration:none;font-size:0.85rem;font-weight:600;">
+      <span>♪</span> TikTok
+    </a>
+    <a href="https://x.com" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;background:#0f1115;border:1px solid rgba(0,215,255,0.35);color:#fff;text-decoration:none;font-size:0.85rem;font-weight:600;">
+      <span>𝕏</span> @LatencyMaxx
+    </a>
+  </div>
+  &copy; 2026 LatencyMaxx. All rights reserved. Not affiliated with Bungie, Microsoft, Riot Games, Electronic Arts, or Valve.
+</footer></div><script>
 let cur=0,total=7,slides=document.getElementById('guiSlides'),dotsWrap=document.getElementById('guiDots');
 for(let i=0;i<total;i++){let d=document.createElement('button');d.className='cdot'+(i===0?' active':'');d.onclick=()=>goSlide(i);dotsWrap.appendChild(d);}
 function goSlide(n){cur=(n+total)%total;slides.style.transform='translateX(-'+(cur*100)+'%)';[...dotsWrap.children].forEach((b,i)=>b.classList.toggle('active',i===cur));}
 function moveSlide(d){goSlide(cur+d);}
 </script>
 </body></html>
+
 
 
 
