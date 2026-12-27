@@ -154,12 +154,13 @@ footer{text-align:center;padding:36px 20px;border-top:1px solid var(--border);co
   </div>
   &copy; 2026 LatencyMaxx. All rights reserved. Not affiliated with Bungie, Microsoft, Riot Games, Electronic Arts, or Valve.
 </footer></div><script>
-let cur=0,total=7,slides=document.getElementById('guiSlides'),dotsWrap=document.getElementById('guiDots');
+let cur=0,slides=document.getElementById('guiSlides'),total=slides.children.length,dotsWrap=document.getElementById('guiDots');
 for(let i=0;i<total;i++){let d=document.createElement('button');d.className='cdot'+(i===0?' active':'');d.onclick=()=>goSlide(i);dotsWrap.appendChild(d);}
 function goSlide(n){cur=(n+total)%total;slides.style.transform='translateX(-'+(cur*100)+'%)';[...dotsWrap.children].forEach((b,i)=>b.classList.toggle('active',i===cur));}
 function moveSlide(d){goSlide(cur+d);}
 </script>
 </body></html>
+
 
 
 
