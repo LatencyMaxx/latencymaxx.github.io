@@ -45,12 +45,13 @@ footer{text-align:center;padding:36px 20px;border-top:1px solid var(--border);co
 .cdots{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);display:flex;gap:8px;z-index:2}
 .cdot{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.3);border:none;cursor:pointer;padding:0}
 .cdot.active{background:var(--cyan);box-shadow:0 0 8px var(--cyan)}
-img[src*="bench_"]{max-height:240px;width:100%;object-fit:contain;cursor:zoom-in;border-radius:8px;transition:transform .18s ease}
+html,body{overflow-x:hidden!important;max-width:100%!important}
+img[src*="bench_"]{display:block;width:100%!important;max-width:100%!important;height:auto!important;max-height:240px!important;object-fit:contain;cursor:zoom-in;border-radius:8px;transition:transform .18s ease}
 img[src*="bench_"]:hover{transform:scale(1.015)}
-#chartLightbox{display:none;position:fixed;inset:0;background:rgba(8,10,14,.92);z-index:9999;align-items:center;justify-content:center;padding:16px;cursor:zoom-out}
-#chartLightbox img{max-width:96vw;max-height:90vh;border-radius:10px;border:1px solid #00D7FF;box-shadow:0 0 32px rgba(0,215,255,.35)}
+#chartLightbox{display:none;position:fixed;inset:0;background:rgba(8,10,14,.94);z-index:9999;align-items:center;justify-content:center;padding:12px;cursor:zoom-out}
+#chartLightbox img{width:auto!important;height:auto!important;max-width:96vw!important;max-height:92vh!important;border-radius:10px;border:1px solid #00D7FF;box-shadow:0 0 32px rgba(0,215,255,.35)}
 @media(max-width:768px){
-  body,.sec,.grid,.pgrid{width:100%!important;max-width:100%!important;box-sizing:border-box!important}
+  body,.sec,.grid,.pgrid,.bgrid,.bcard{width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important}
   .sec{padding-left:14px!important;padding-right:14px!important}
   .pgrid{display:flex!important;flex-direction:column!important;gap:16px!important;padding:0!important;margin:0!important}
   .pcard{width:100%!important;max-width:100%!important;margin:0!important;padding:22px 18px!important}
@@ -182,6 +183,7 @@ document.querySelectorAll('img[src*="bench_"]').forEach(img=>{
 });
 </script>
 </body></html>
+
 
 
 
