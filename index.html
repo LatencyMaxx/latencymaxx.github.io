@@ -51,7 +51,7 @@ img[src*="bench_"]{display:block;width:100%!important;max-width:100%!important;h
 #chartLightbox img{width:100%!important;max-width:96vw!important;height:auto!important;max-height:92vh!important;object-fit:contain!important;border-radius:10px;border:1px solid #00D7FF;box-shadow:0 0 32px rgba(0,215,255,.35)}
 @media(max-width:768px){
   .cfx-stats{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:4px!important;padding:10px 4px!important}.cfx-stats div{font-size:0.78rem!important}
-  div[style*="grid-template-columns"]{grid-template-columns:minmax(0,1fr)!important}div[style*="border-radius:16px"],div[style*="border-radius:16px"] *{min-width:0!important;max-width:100%!important;box-sizing:border-box!important}
+  div[style*="grid-template-columns"]:not(.cfx-stats){grid-template-columns:minmax(0,1fr)!important}div[style*="border-radius:16px"],div[style*="border-radius:16px"] *{min-width:0!important;max-width:100%!important;box-sizing:border-box!important}
   div[style*="justify-content:space-between"]{flex-wrap:wrap!important;gap:8px!important}
   body,.sec,.grid,.pgrid{width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important}
   .sec{padding-left:14px!important;padding-right:14px!important}
@@ -185,6 +185,7 @@ document.querySelectorAll('img[src*="bench_"]').forEach(img=>{
 });
 </script>
 </body></html>
+
 
 
 
