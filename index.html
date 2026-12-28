@@ -38,7 +38,7 @@ header{padding:24px 0;border-bottom:1px solid var(--border);display:flex;justify
 footer{text-align:center;padding:36px 20px;border-top:1px solid var(--border);color:var(--muted);font-size:.85rem}
 .showcase{width:min(1280px,94vw);max-width:1280px;margin:16px 0 24px 50%;transform:translateX(-50%);position:relative;border-radius:14px;overflow:hidden;border:2px solid var(--cyan);box-shadow:0 0 35px rgba(0,215,255,.18);background:var(--card)}
 .slides{display:flex;overflow-x:hidden;scroll-behavior:smooth}
-.slides img, .slides video{width:100%;height:auto;flex-shrink:0;display:block;object-fit:contain;background-color:#0f1115;background-image:linear-gradient(to right,rgba(0,215,255,.04) 1px,transparent 1px),linear-gradient(to bottom,rgba(0,215,255,.04) 1px,transparent 1px);background-size:40px 40px}
+.slides img, .slides video{width:100%;height:auto;max-height:none;aspect-ratio:auto;flex-shrink:0;display:block;object-fit:contain;image-rendering:-webkit-optimize-contrast;background-color:#0f1115;background-image:linear-gradient(to right,rgba(0,215,255,.04) 1px,transparent 1px),linear-gradient(to bottom,rgba(0,215,255,.04) 1px,transparent 1px);background-size:40px 40px}
 .cbtn{position:absolute;top:50%;transform:translateY(-50%);background:rgba(15,17,21,.8);color:var(--cyan);border:1px solid var(--cyan);width:40px;height:40px;border-radius:50%;font-size:1.2rem;font-weight:900;cursor:pointer;z-index:2;transition:.2s}
 .cbtn:hover{background:var(--cyan);color:#000}
 .cprev{left:14px}.cnext{right:14px}
@@ -229,6 +229,10 @@ document.addEventListener('keydown',(e)=>{if(lb.style.display==='flex'){if(e.key
 }
 </style>
 </body></html>
+
+
+
+
 
 
 
