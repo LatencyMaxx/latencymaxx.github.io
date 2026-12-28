@@ -203,21 +203,34 @@ document.addEventListener('keydown',(e)=>{if(lb.style.display==='flex'){if(e.key
 <style>
 @media (max-width: 520px) {
   div[style*="border-radius:14px"] > div:first-child {
-    flex-direction: column !important;
-    align-items: flex-start !important;
-    gap: 6px !important;
-    padding: 12px 14px !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 8px !important;
+    padding: 10px 12px !important;
+  }
+  div[style*="border-radius:14px"] > div:first-child > div > div:first-child {
+    font-size: 0.78rem !important;
+    line-height: 1.2 !important;
+  }
+  div[style*="border-radius:14px"] > div:first-child > div > div:last-child {
+    font-size: 0.58rem !important;
+    line-height: 1.2 !important;
   }
   .cfx-pill {
-    font-size: 10px !important;
-    padding: 2px 8px !important;
-    line-height: 1.2 !important;
-    display: inline-block !important;
+    font-size: 9px !important;
+    padding: 3px 8px !important;
+    line-height: 1.1 !important;
+    flex-shrink: 0 !important;
+    white-space: nowrap !important;
+    transform: none !important;
     -webkit-text-size-adjust: none !important;
   }
 }
 </style>
 </body></html>
+
 
 
 
