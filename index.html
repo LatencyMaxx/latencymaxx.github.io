@@ -46,7 +46,7 @@ footer{text-align:center;padding:36px 20px;border-top:1px solid var(--border);co
 .cdot{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.3);border:none;cursor:pointer;padding:0}
 .cdot.active{background:var(--cyan);box-shadow:0 0 8px var(--cyan)}
 html,body{overflow-x:hidden!important;max-width:100%!important}
-#guiSlides img{cursor:pointer;transform:scale(1.28);transform-origin:center center}
+#guiSlides img{cursor:pointer}
 img[src*="bench_"]{display:block;width:100%!important;max-width:100%!important;height:auto!important;object-fit:contain!important;cursor:pointer;border-radius:8px}
 .cfx-pill{padding:4px 12px;font-size:0.75rem;flex-shrink:0}
 .lb-btn{position:fixed;top:50%;transform:translateY(-50%);background:rgba(15,17,21,.88);color:#00D7FF;border:1px solid #00D7FF;width:44px;height:44px;border-radius:50%;font-size:1.3rem;font-weight:900;cursor:pointer;z-index:10000;display:none;align-items:center;justify-content:center;box-shadow:0 0 16px rgba(0,215,255,.35)}
@@ -54,7 +54,7 @@ img[src*="bench_"]{display:block;width:100%!important;max-width:100%!important;h
 #lbPrev{left:14px}#lbNext{right:14px}
 #chartLightbox{display:none;position:fixed;inset:0;background:rgba(8,10,14,.95);z-index:9999;overflow:auto;align-items:center;justify-content:center;padding:12px;cursor:pointer}
 #chartLightbox img{width:auto!important;max-width:78vw!important;height:auto!important;max-height:78vh!important;object-fit:contain!important;border-radius:10px;border:1px solid #00D7FF;box-shadow:0 0 32px rgba(0,215,255,.35)}
-@media(max-width:768px){#guiSlides img{transform:none!important;height:auto!important}.showcase{margin:10px auto 16px!important}#chartLightbox img{max-width:92vw!important;max-height:75vh!important}
+@media(max-width:768px){#guiSlides img{height:auto!important}.showcase{margin:10px auto 16px!important}#chartLightbox img{max-width:92vw!important;max-height:75vh!important}
   body,.sec,.grid,.pgrid{width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important}
   .sec{padding-left:14px!important;padding-right:14px!important}
   .pgrid{display:flex!important;flex-direction:column!important;gap:16px!important;padding:0!important;margin:0!important}
@@ -229,6 +229,7 @@ document.addEventListener('keydown',(e)=>{if(lb.style.display==='flex'){if(e.key
 }
 </style>
 </body></html>
+
 
 
 
