@@ -49,6 +49,9 @@ html,body{overflow-x:hidden!important;max-width:100%!important}
 #guiSlides img{cursor:pointer}
 img[src*="bench_"]{display:block;width:100%!important;max-width:100%!important;height:auto!important;object-fit:contain!important;cursor:pointer;border-radius:8px}
 .cfx-pill{padding:4px 12px;font-size:0.75rem;flex-shrink:0}
+.lb-btn{position:fixed;top:50%;transform:translateY(-50%);background:rgba(15,17,21,.88);color:#00D7FF;border:1px solid #00D7FF;width:44px;height:44px;border-radius:50%;font-size:1.3rem;font-weight:900;cursor:pointer;z-index:10000;display:none;align-items:center;justify-content:center;box-shadow:0 0 16px rgba(0,215,255,.35)}
+.lb-btn:hover{background:#00D7FF;color:#000}
+#lbPrev{left:14px}#lbNext{right:14px}
 #chartLightbox{display:none;position:fixed;inset:0;background:rgba(8,10,14,.95);z-index:9999;overflow:auto;align-items:center;justify-content:center;padding:12px;cursor:pointer}
 #chartLightbox img{width:100%!important;max-width:96vw!important;height:auto!important;max-height:92vh!important;object-fit:contain!important;border-radius:10px;border:1px solid #00D7FF;box-shadow:0 0 32px rgba(0,215,255,.35)}
 @media(max-width:768px){
@@ -181,14 +184,24 @@ for(let i=0;i<total;i++){let d=document.createElement('button');d.className='cdo
 function goSlide(n){cur=(n+total)%total;slides.style.transform='translateX(-'+(cur*100)+'%)';[...dotsWrap.children].forEach((b,i)=>b.classList.toggle('active',i===cur));}
 function moveSlide(d){goSlide(cur+d);}
 </script>
-<div id="chartLightbox" onclick="this.style.display='none'"><img id="chartLightboxImg" src="" alt="Enlarged CapFrameX Telemetry"></div>
+<div id="chartLightbox" onclick="if(event.target===this||event.target.id==='chartLightboxImg')closeLb()">
+  <button id="lbPrev" class="lb-btn" onclick="stepLb(-1)" aria-label="Previous image">❮</button>
+  <img id="chartLightboxImg" src="" alt="Enlarged Preview">
+  <button id="lbNext" class="lb-btn" onclick="stepLb(1)" aria-label="Next image">❯</button>
+</div>
 <script>
-document.querySelectorAll('img[src*="bench_"], #guiSlides img').forEach(img=>{
-  img.title='Tap or click to enlarge';
-  img.onclick=(e)=>{e.stopPropagation();document.getElementById('chartLightboxImg').src=img.src;document.getElementById('chartLightbox').style.display='flex';};
-});
+const lb=document.getElementById('chartLightbox'),lbImg=document.getElementById('chartLightboxImg'),lbPrev=document.getElementById('lbPrev'),lbNext=document.getElementById('lbNext');
+const guiImgs=[...document.querySelectorAll('#guiSlides img')];
+let lbIdx=-1;
+function openLb(src,idx){lbImg.src=src;lbIdx=idx;const showNav=idx>=0;lbPrev.style.display=showNav?'flex':'none';lbNext.style.display=showNav?'flex':'none';lb.style.display='flex';}
+function closeLb(){lb.style.display='none';lbPrev.style.display='none';lbNext.style.display='none';}
+function stepLb(d){if(lbIdx<0)return;lbIdx=(lbIdx+d+guiImgs.length)%guiImgs.length;lbImg.src=guiImgs[lbIdx].src;if(typeof goSlide==='function')goSlide(lbIdx+1);}
+guiImgs.forEach((img,i)=>{img.title='Click or tap to enlarge';img.onclick=(e)=>{e.stopPropagation();openLb(img.src,i);};});
+document.querySelectorAll('img[src*="bench_"]').forEach(img=>{img.title='Click or tap to enlarge';img.onclick=(e)=>{e.stopPropagation();openLb(img.src,-1);};});
+document.addEventListener('keydown',(e)=>{if(lb.style.display==='flex'){if(e.key==='Escape')closeLb();if(e.key==='ArrowLeft')stepLb(-1);if(e.key==='ArrowRight')stepLb(1);}});
 </script>
 </body></html>
+
 
 
 
