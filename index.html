@@ -201,17 +201,24 @@ document.querySelectorAll('img[src*="bench_"]').forEach(img=>{img.title='Click o
 document.addEventListener('keydown',(e)=>{if(lb.style.display==='flex'){if(e.key==='Escape')closeLb();if(e.key==='ArrowLeft')stepLb(-1);if(e.key==='ArrowRight')stepLb(1);}});
 </script>
 <style>
-@media (max-width: 768px) {
+@media (max-width: 520px) {
+  div[style*="border-radius:14px"] > div:first-child {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 6px !important;
+    padding: 12px 14px !important;
+  }
   .cfx-pill {
-    font-size: 9px !important;
-    padding: 2px 6px !important;
-    line-height: 1.1 !important;
+    font-size: 10px !important;
+    padding: 2px 8px !important;
+    line-height: 1.2 !important;
     display: inline-block !important;
     -webkit-text-size-adjust: none !important;
   }
 }
 </style>
 </body></html>
+
 
 
 
