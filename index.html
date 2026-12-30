@@ -69,7 +69,7 @@ img[src*="bench_"]{display:block;width:100%!important;max-width:100%!important;h
   .cfx-stats div{font-size:0.78rem!important}
 }
 .pills img.glogo + svg{display:none!important}
-.pills img.glogo{opacity:0;transition:opacity .18s ease;height:40px!important;width:auto!important;max-width:210px!important;object-fit:contain!important;display:block!important;filter:drop-shadow(0 0 8px rgba(0,215,255,.75)) drop-shadow(0 0 18px rgba(0,215,255,.35))!important}
+.pills img.glogo{opacity:0;transition:opacity .18s ease;height:40px!important;width:auto!important;max-width:280px!important;object-fit:contain!important;display:block!important;filter:drop-shadow(0 0 8px rgba(0,215,255,.75)) drop-shadow(0 0 18px rgba(0,215,255,.35))!important}
 .pills .pill:hover img.glogo{filter:drop-shadow(0 0 12px rgba(0,215,255,.95)) drop-shadow(0 0 26px rgba(0,215,255,.65))!important}
 .pills .pill{background:transparent!important;border:none!important;box-shadow:none!important}
 .pills img.glogo.ready{opacity:1!important}
@@ -207,7 +207,7 @@ img[src*="bench_"]{display:block;width:100%!important;max-width:100%!important;h
   <div class="pill" title="Dota 2">
     <img class="glogo" src="/logos/dota2.png?v=4" alt="Dota 2" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
     <svg viewBox="0 0 118 28"><rect x="4" y="4" width="20" height="20" rx="2" fill="none" stroke="#00D7FF" stroke-width="2.2"/><line x1="7" y1="7" x2="21" y2="21" stroke="#00D7FF" stroke-width="3"/><text x="32" y="20" fill="#00D7FF" font-family="'Segoe UI',Arial,sans-serif" font-weight="900" font-size="18" letter-spacing="2">DOTA 2</text></svg></div>
-  <div class="pill" title="Rocket League" style="gap:10px"><img class="glogo" src="/logos/rocketleague_v2.png" alt="Rocket League"><span style="color:#00D7FF;font-family:Impact,'Arial Black',sans-serif;font-weight:900;font-size:17px;line-height:1.05;letter-spacing:1.6px;text-align:left;text-shadow:0 0 8px rgba(0,215,255,.75),0 0 18px rgba(0,215,255,.35)">ROCKET<br>LEAGUE</span></div>
+  <div class="pill" title="Rocket League"><img class="glogo" src="/logos/rocketleague_v2.png" alt="Rocket League"></div>
   <div class="pill" title="Destiny 2">
     <img class="glogo" src="/logos/destiny2.png?v=4" alt="Destiny 2" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
     <svg viewBox="0 0 152 28"><path d="M14 4c-5 0-8 4-8 8 0 3 2 5 5 6v6h6v-6c3-1 5-3 5-6 0-4-3-8-8-8z" fill="none" stroke="#00D7FF" stroke-width="2"/><text x="28" y="20" fill="#00D7FF" font-family="'Segoe UI',Arial,sans-serif" font-weight="800" font-size="17" letter-spacing="2">DESTINY 2</text></svg></div>
@@ -294,7 +294,7 @@ document.addEventListener('keydown',(e)=>{if(lb.style.display==='flex'){if(e.key
   }
 }
 .pills img.glogo + svg{display:none!important}
-.pills img.glogo{opacity:0;transition:opacity .18s ease;height:40px!important;width:auto!important;max-width:210px!important;object-fit:contain!important;display:block!important;filter:drop-shadow(0 0 8px rgba(0,215,255,.75)) drop-shadow(0 0 18px rgba(0,215,255,.35))!important}
+.pills img.glogo{opacity:0;transition:opacity .18s ease;height:40px!important;width:auto!important;max-width:280px!important;object-fit:contain!important;display:block!important;filter:drop-shadow(0 0 8px rgba(0,215,255,.75)) drop-shadow(0 0 18px rgba(0,215,255,.35))!important}
 .pills .pill:hover img.glogo{filter:drop-shadow(0 0 12px rgba(0,215,255,.95)) drop-shadow(0 0 26px rgba(0,215,255,.65))!important}
 .pills .pill{background:transparent!important;border:none!important;box-shadow:none!important}
 .pills img.glogo.ready{opacity:1!important}
@@ -329,6 +329,7 @@ document.querySelectorAll('.pills img.glogo').forEach(img => {
       for (let y = 0; y < h; y++) {
         for (let x = 0; x < w; x++) {
           const i = (y * w + x) * 4;
+          if (img.src.indexOf('rocketleague_v2') !== -1) { if (d[i + 3] < 8) continue; d[i] = 0; d[i + 1] = 215; d[i + 2] = 255; if (x < minX) minX = x; if (x > maxX) maxX = x; if (y < minY) minY = y; if (y > maxY) maxY = y; hasPixels = true; continue; }
           if (d[i + 3] < 25) continue;
           
           if (bgSamples.length > 0 && isBg(d[i], d[i + 1], d[i + 2])) { d[i + 3] = 0; continue; }
@@ -362,6 +363,8 @@ document.querySelectorAll('.pills img.glogo').forEach(img => {
 });
 </script>
 </body></html>
+
+
 
 
 
