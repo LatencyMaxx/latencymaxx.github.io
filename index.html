@@ -146,7 +146,7 @@ img[src*="bench_"]{display:block;width:100%!important;max-width:100%!important;h
     <div style="background:#0f1115;border:2px solid #00d7ff;box-shadow:0 0 32px rgba(0,215,255,0.25);border-radius:14px;overflow:hidden;">
       <div style="padding:16px 20px;border-bottom:1px solid rgba(255,255,255,0.08);display:flex;justify-content:space-between;align-items:center;gap:12px;">
         <div>
-          <div style="font-weight:700;color:#fff;font-size:1.05rem;">Destiny 2 (DX11 BattlEye-Safe)</div>
+          <div id="cfx-destiny2" style="scroll-margin-top:90px;font-weight:700;color:#fff;font-size:1.05rem;">Destiny 2 (DX11 BattlEye-Safe)</div>
           <div style="font-size:0.8rem;color:#9ca3af;">20s Capture • 4% GPU-Busy Deviation</div>
         </div>
         <span style="background:rgba(52,211,153,0.12);color:#34d399;border:1px solid rgba(52,211,153,0.3);border-radius:999px;font-weight:700;white-space:nowrap;" class="cfx-pill">100% Smooth</span>
@@ -366,24 +366,24 @@ document.querySelectorAll('.pills img.glogo').forEach(img => {
 </script>
 <script>
 (function() {
-  // 1. Touch-swipe left/right on Mobile App Preview carousel
-  const mImg = document.getElementById('m-img');
-  const mPrev = document.getElementById('m-prev');
-  const mNext = document.getElementById('m-next');
-  const target = (mImg && mImg.parentElement) || mImg;
-  if (target && mPrev && mNext) {
-    let startX = 0, startY = 0;
-    target.style.touchAction = 'pan-y';
-    target.addEventListener('touchstart', e => {
-      if (e.touches.length === 1) { startX = e.touches[0].clientX; startY = e.touches[0].clientY; }
+  // 1. Touch-swipe left/right on the 12-slide Hero Carousel (Pro, Standard & Mobile slides)
+  const slideImg = document.querySelector('img[src*="Web_Slide_"]');
+  const sliderBox = slideImg && (slideImg.closest('.slider,.carousel,.hero-slider') || slideImg.parentElement?.parentElement || slideImg.parentElement);
+  if (sliderBox) {
+    const btns = sliderBox.querySelectorAll('button');
+    const prevBtn = btns[0], nextBtn = btns[btns.length - 1];
+    let sx = 0, sy = 0;
+    sliderBox.style.touchAction = 'pan-y';
+    sliderBox.addEventListener('touchstart', e => {
+      if (e.touches.length === 1) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }
     }, { passive: true });
-    target.addEventListener('touchend', e => {
+    sliderBox.addEventListener('touchend', e => {
       if (!e.changedTouches.length) return;
-      const dx = e.changedTouches[0].clientX - startX;
-      const dy = e.changedTouches[0].clientY - startY;
+      const dx = e.changedTouches[0].clientX - sx;
+      const dy = e.changedTouches[0].clientY - sy;
       if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
-        if (dx < 0) mNext.click();
-        else mPrev.click();
+        if (dx < 0 && nextBtn) nextBtn.click();
+        else if (dx > 0 && prevBtn) prevBtn.click();
       }
     }, { passive: true });
   }
@@ -412,6 +412,7 @@ document.querySelectorAll('.pills img.glogo').forEach(img => {
 })();
 </script>
 </body></html>
+
 
 
 
