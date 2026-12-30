@@ -69,8 +69,8 @@ img[src*="bench_"]{display:block;width:100%!important;max-width:100%!important;h
   .cfx-stats div{font-size:0.78rem!important}
 }
 .pills img.glogo + svg{display:none!important}
-.pills img.glogo{height:36px!important;width:auto!important;max-width:190px!important;object-fit:contain!important;display:block!important;filter:brightness(0) saturate(100%) invert(77%) sepia(67%) saturate(3842%) hue-rotate(150deg) brightness(102%) contrast(106%) drop-shadow(0 0 8px rgba(0,215,255,.75)) drop-shadow(0 0 18px rgba(0,215,255,.35))!important}
-.pills .pill:hover img.glogo{filter:brightness(0) saturate(100%) invert(77%) sepia(67%) saturate(3842%) hue-rotate(150deg) brightness(112%) contrast(108%) drop-shadow(0 0 12px rgba(0,215,255,.95)) drop-shadow(0 0 26px rgba(0,215,255,.65))!important}
+.pills img.glogo{height:36px!important;width:auto!important;max-width:190px!important;object-fit:contain!important;display:block!important;filter:drop-shadow(0 0 8px rgba(0,215,255,.75)) drop-shadow(0 0 18px rgba(0,215,255,.35))!important}
+.pills .pill:hover img.glogo{filter:drop-shadow(0 0 12px rgba(0,215,255,.95)) drop-shadow(0 0 26px rgba(0,215,255,.65))!important}
 .pills .pill{background:transparent!important;border:none!important;box-shadow:none!important}
 </style></head><body><div class="container">
 <header><div class="logo"><svg width="30" height="30" viewBox="0 0 32 32" style="filter:drop-shadow(0 0 8px rgba(0,215,255,0.5));flex-shrink:0"><circle cx="16" cy="16" r="14" fill="#14161B" stroke="#00D7FF" stroke-width="2.4"/><path d="M18 6L10 17h6l-2 9 8-11h-6l2-9z" fill="#00D7FF"/></svg> <div>LATENCY<span>MAXX</span></div></div><div class="badge" style="white-space:nowrap">v3.4 PRO LIVE</div></header>
@@ -295,11 +295,46 @@ document.addEventListener('keydown',(e)=>{if(lb.style.display==='flex'){if(e.key
   }
 }
 .pills img.glogo + svg{display:none!important}
-.pills img.glogo{height:36px!important;width:auto!important;max-width:190px!important;object-fit:contain!important;display:block!important;filter:brightness(0) saturate(100%) invert(77%) sepia(67%) saturate(3842%) hue-rotate(150deg) brightness(102%) contrast(106%) drop-shadow(0 0 8px rgba(0,215,255,.75)) drop-shadow(0 0 18px rgba(0,215,255,.35))!important}
-.pills .pill:hover img.glogo{filter:brightness(0) saturate(100%) invert(77%) sepia(67%) saturate(3842%) hue-rotate(150deg) brightness(112%) contrast(108%) drop-shadow(0 0 12px rgba(0,215,255,.95)) drop-shadow(0 0 26px rgba(0,215,255,.65))!important}
+.pills img.glogo{height:36px!important;width:auto!important;max-width:190px!important;object-fit:contain!important;display:block!important;filter:drop-shadow(0 0 8px rgba(0,215,255,.75)) drop-shadow(0 0 18px rgba(0,215,255,.35))!important}
+.pills .pill:hover img.glogo{filter:drop-shadow(0 0 12px rgba(0,215,255,.95)) drop-shadow(0 0 26px rgba(0,215,255,.65))!important}
 .pills .pill{background:transparent!important;border:none!important;box-shadow:none!important}
 </style>
+<script>
+document.querySelectorAll('.pills img.glogo').forEach(img => {
+  const process = () => {
+    try {
+      const w = img.naturalWidth, h = img.naturalHeight;
+      if (!w || !h) return;
+      const c = document.createElement('canvas');
+      c.width = w; c.height = h;
+      const ctx = c.getContext('2d');
+      ctx.drawImage(img, 0, 0);
+      const id = ctx.getImageData(0, 0, w, h);
+      const d = id.data;
+      // Sample corner pixel (0,0) as background
+      const br = d[0], bg = d[1], bb = d[2], ba = d[3];
+      const hasOpaqueBg = ba > 30;
+      for (let i = 0; i < d.length; i += 4) {
+        const a = d[i + 3];
+        if (a < 20) continue;
+        if (hasOpaqueBg) {
+          const diff = Math.abs(d[i] - br) + Math.abs(d[i + 1] - bg) + Math.abs(d[i + 2] - bb);
+          if (diff < 75) { d[i + 3] = 0; continue; }
+        }
+        // Recolor all remaining logo pixels to exact #00D7FF (0, 215, 255)
+        d[i] = 0; d[i + 1] = 215; d[i + 2] = 255;
+      }
+      ctx.putImageData(id, 0, 0);
+      img.onload = null;
+      img.src = c.toDataURL('image/png');
+    } catch (e) {}
+  };
+  if (img.complete && img.naturalWidth) process();
+  else img.addEventListener('load', process, { once: true });
+});
+</script>
 </body></html>
+
 
 
 
