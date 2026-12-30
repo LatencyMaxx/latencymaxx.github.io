@@ -73,6 +73,8 @@ img[src*="bench_"]{display:block;width:100%!important;max-width:100%!important;h
 .pills .pill:hover img.glogo{filter:drop-shadow(0 0 12px rgba(0,215,255,.95)) drop-shadow(0 0 26px rgba(0,215,255,.65))!important}
 .pills .pill{background:transparent!important;border:none!important;box-shadow:none!important}
 .pills img.glogo.ready{opacity:1!important}
+.pills .pill[data-cfx]{cursor:pointer}
+.cfx-flash{box-shadow:0 0 0 3px #00D7FF,0 0 42px rgba(0,215,255,.7)!important;transition:box-shadow .35s ease}
 </style></head><body><div class="container">
 <header><div class="logo"><svg width="30" height="30" viewBox="0 0 32 32" style="filter:drop-shadow(0 0 8px rgba(0,215,255,0.5));flex-shrink:0"><circle cx="16" cy="16" r="14" fill="#14161B" stroke="#00D7FF" stroke-width="2.4"/><path d="M18 6L10 17h6l-2 9 8-11h-6l2-9z" fill="#00D7FF"/></svg> <div>LATENCY<span>MAXX</span></div></div><div class="badge" style="white-space:nowrap">v3.4 PRO LIVE</div></header>
 <div class="hero">
@@ -127,7 +129,7 @@ img[src*="bench_"]{display:block;width:100%!important;max-width:100%!important;h
     <div style="background:#0f1115;border:2px solid #00d7ff;box-shadow:0 0 32px rgba(0,215,255,0.25);border-radius:14px;overflow:hidden;">
       <div style="padding:16px 20px;border-bottom:1px solid rgba(255,255,255,0.08);display:flex;justify-content:space-between;align-items:center;gap:12px;">
         <div>
-          <div style="font-weight:700;color:#fff;font-size:1.05rem;">Counter-Strike 2 (DX11 Profile)</div>
+          <div id="cfx-cs2" style="scroll-margin-top:90px;font-weight:700;color:#fff;font-size:1.05rem;">Counter-Strike 2 (DX11 Profile)</div>
           <div style="font-size:0.8rem;color:#9ca3af;">Smart HAGS Off • PCIe MSI Mode • NIC Tuning</div>
         </div>
         <span style="background:rgba(0,215,255,0.12);color:#00d7ff;border:1px solid rgba(0,215,255,0.3);border-radius:999px;font-weight:700;white-space:nowrap;" class="cfx-pill">5ms PC Latency</span>
@@ -161,7 +163,7 @@ img[src*="bench_"]{display:block;width:100%!important;max-width:100%!important;h
     <div style="background:#0f1115;border:2px solid #00d7ff;box-shadow:0 0 32px rgba(0,215,255,0.25);border-radius:14px;overflow:hidden;">
       <div style="padding:16px 20px;border-bottom:1px solid rgba(255,255,255,0.08);display:flex;justify-content:space-between;align-items:center;gap:12px;">
         <div>
-          <div style="font-weight:700;color:#fff;font-size:1.05rem;">VALORANT (DX11 Vanguard-Safe)</div>
+          <div id="cfx-valorant" style="scroll-margin-top:90px;font-weight:700;color:#fff;font-size:1.05rem;">VALORANT (DX11 Vanguard-Safe)</div>
           <div style="font-size:0.8rem;color:#9ca3af;">Smart HAGS Off • 1.2ms Frame Time</div>
         </div>
         <span style="background:rgba(52,211,153,0.12);color:#34d399;border:1px solid rgba(52,211,153,0.3);border-radius:999px;font-weight:700;white-space:nowrap;" class="cfx-pill">99.9% Smooth</span>
@@ -298,6 +300,8 @@ document.addEventListener('keydown',(e)=>{if(lb.style.display==='flex'){if(e.key
 .pills .pill:hover img.glogo{filter:drop-shadow(0 0 12px rgba(0,215,255,.95)) drop-shadow(0 0 26px rgba(0,215,255,.65))!important}
 .pills .pill{background:transparent!important;border:none!important;box-shadow:none!important}
 .pills img.glogo.ready{opacity:1!important}
+.pills .pill[data-cfx]{cursor:pointer}
+.cfx-flash{box-shadow:0 0 0 3px #00D7FF,0 0 42px rgba(0,215,255,.7)!important;transition:box-shadow .35s ease}
 </style>
 <script>
 document.querySelectorAll('.pills img.glogo').forEach(img => {
@@ -363,6 +367,7 @@ document.querySelectorAll('.pills img.glogo').forEach(img => {
 });
 </script>
 </body></html>
+
 
 
 
