@@ -370,8 +370,9 @@ document.querySelectorAll('.pills img.glogo').forEach(img => {
   const slideImg = document.querySelector('img[src*="Web_Slide_"]');
   const sliderBox = slideImg && (slideImg.closest('.slider,.carousel,.hero-slider') || slideImg.parentElement?.parentElement || slideImg.parentElement);
   if (sliderBox) {
-    const btns = sliderBox.querySelectorAll('button');
-    const prevBtn = btns[0], nextBtn = btns[btns.length - 1];
+    const btns = Array.from(sliderBox.querySelectorAll('button'));
+    const prevBtn = btns.find(b => b.textContent.includes('❮')) || btns[0];
+    const nextBtn = btns.find(b => b.textContent.includes('❯')) || btns[1];
     let sx = 0, sy = 0;
     sliderBox.style.touchAction = 'pan-y';
     sliderBox.addEventListener('touchstart', e => {
@@ -382,8 +383,8 @@ document.querySelectorAll('.pills img.glogo').forEach(img => {
       const dx = e.changedTouches[0].clientX - sx;
       const dy = e.changedTouches[0].clientY - sy;
       if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
-        if (dx < 0 && nextBtn) nextBtn.click();
-        else if (dx > 0 && prevBtn) prevBtn.click();
+        if (dx < 0 && prevBtn) prevBtn.click();
+        else if (dx > 0 && nextBtn) nextBtn.click();
       }
     }, { passive: true });
   }
@@ -412,6 +413,7 @@ document.querySelectorAll('.pills img.glogo').forEach(img => {
 })();
 </script>
 </body></html>
+
 
 
 
