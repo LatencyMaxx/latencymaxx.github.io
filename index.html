@@ -330,7 +330,7 @@ document.querySelectorAll('.pills img.glogo').forEach(img => {
         for (let x = 0; x < w; x++) {
           const i = (y * w + x) * 4;
           if (d[i + 3] < 25) continue;
-          if (img.src.indexOf("rocketleague") !== -1) { const lum = (d[i] + d[i + 1] + d[i + 2]) / 3; if (lum < 125) { d[i + 3] = 0; continue; } } else if (bgSamples.length > 0 && isBg(d[i], d[i + 1], d[i + 2])) { d[i + 3] = 0; continue; }
+          if (img.src.indexOf("rocketleague") !== -1) { const lum = (d[i] + d[i + 1] + d[i + 2]) / 3; if (lum >= 135) { d[i + 3] = 0; continue; } } else if (bgSamples.length > 0 && isBg(d[i], d[i + 1], d[i + 2])) { d[i + 3] = 0; continue; }
           // Recolor visible logo pixel to exact #00D7FF (0, 215, 255)
           d[i] = 0; d[i + 1] = 215; d[i + 2] = 255;
           if (x < minX) minX = x;
@@ -361,6 +361,7 @@ document.querySelectorAll('.pills img.glogo').forEach(img => {
 });
 </script>
 </body></html>
+
 
 
 
