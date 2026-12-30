@@ -300,8 +300,6 @@ document.addEventListener('keydown',(e)=>{if(lb.style.display==='flex'){if(e.key
 .pills .pill:hover img.glogo{filter:drop-shadow(0 0 12px rgba(0,215,255,.95)) drop-shadow(0 0 26px rgba(0,215,255,.65))!important}
 .pills .pill{background:transparent!important;border:none!important;box-shadow:none!important}
 .pills img.glogo.ready{opacity:1!important}
-.pills .pill[data-cfx]{cursor:pointer}
-.cfx-flash{box-shadow:0 0 0 3px #00D7FF,0 0 42px rgba(0,215,255,.7)!important;transition:box-shadow .35s ease}
 </style>
 <script>
 document.querySelectorAll('.pills img.glogo').forEach(img => {
@@ -366,7 +364,55 @@ document.querySelectorAll('.pills img.glogo').forEach(img => {
   else img.addEventListener('load', process, { once: true });
 });
 </script>
+<script>
+(function() {
+  // 1. Touch-swipe left/right on Mobile App Preview carousel
+  const mImg = document.getElementById('m-img');
+  const mPrev = document.getElementById('m-prev');
+  const mNext = document.getElementById('m-next');
+  const target = (mImg && mImg.parentElement) || mImg;
+  if (target && mPrev && mNext) {
+    let startX = 0, startY = 0;
+    target.style.touchAction = 'pan-y';
+    target.addEventListener('touchstart', e => {
+      if (e.touches.length === 1) { startX = e.touches[0].clientX; startY = e.touches[0].clientY; }
+    }, { passive: true });
+    target.addEventListener('touchend', e => {
+      if (!e.changedTouches.length) return;
+      const dx = e.changedTouches[0].clientX - startX;
+      const dy = e.changedTouches[0].clientY - startY;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+        if (dx < 0) mNext.click();
+        else mPrev.click();
+      }
+    }, { passive: true });
+  }
+
+  // 2. Clickable game logos -> smooth-scroll & highlight matching CapFrameX chart
+  const cfxMap = {
+    'VALORANT': 'cfx-valorant',
+    'Counter-Strike 2': 'cfx-cs2',
+    'Destiny 2': 'cfx-destiny2',
+    'Battlefield 6': 'cfx-bf6'
+  };
+  document.querySelectorAll('.pills .pill').forEach(pill => {
+    const title = pill.getAttribute('title');
+    const targetId = cfxMap[title];
+    const targetEl = targetId && document.getElementById(targetId);
+    if (!targetEl) return;
+    const card = targetEl.closest('div[style*="border-radius:14px"]') || targetEl;
+    pill.setAttribute('data-cfx', targetId);
+    pill.setAttribute('title', title + ' — Click to view CapFrameX telemetry');
+    pill.addEventListener('click', () => {
+      card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      card.classList.add('cfx-flash');
+      setTimeout(() => card.classList.remove('cfx-flash'), 1400);
+    });
+  });
+})();
+</script>
 </body></html>
+
 
 
 
